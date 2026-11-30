@@ -64,6 +64,32 @@ Overview:
   docker log <container id> | tail
   docker log <container id> f (to stream the logs, add ---- as a clear mark where last change was made)
 
+### Demo 5: Docker Compose - Running multiple services
+
+Using Docker Compose to automate the configuration of your docker containers, stored in a .yaml file. File looks like this:
+
+services:
+  mongodb:
+    image:mongo
+    ports:
+      -27017:27017
+    environment:
+      -MONGO..._USERNAME=admin 
+    restart: always
+
+Use restart: always to ensure dependency between containers (docker compose is a service orchestration tool).
+
+No need to specify network - Docker Compose will manage that for you
+
+Use docker-compose command from command line to work with containers (available with docker download):
+
+  docker-compose -f mongo.yaml up (-f argument specifies file / up command starts all the containers specified in the .yaml file)
+
+You will see that it contains the app-default network automatically
+
+Learned that data is not persisted when containers are recreated which is inconvenient - we get around this with Docker Volumes
+
+  docker-compose -f mongo.yaml down (shuts down all containers specified in .yaml file)
 
 
-
+### Demo 6: Building your own docker image
