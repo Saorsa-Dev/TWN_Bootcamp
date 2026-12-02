@@ -114,6 +114,20 @@ docker exec -it 2fd4b65998ef /bin/sh
 
 ### Demo 7 -- Private Docker Repository - Push/Pull to Nexus Repository
 
+As I have deleted by Droplet hosting Nexus, I was unable to copy Nana during the demo, but essentially she covered the following:
 
-
+- In Nexus, create a new docker hosted repository (type hosted, called docker-hosted)
+- Create new role called nx-docker with docker-hosted privilege and grant the role to your Nexus user
+- In order to push an image to the new repository, you need to login/authenticate -- docker login is the first thing you need to do
+- Edit Repository setting connectors and configure a port for docker repository (only available for docker type repository) - HTTP 8083 for example, so will be able to reach the docker repository on the Nexus IP : port, e.g. http://165.22.86.16:8081
+- Need to open the port on the Droplet firewall to make it accessible
+- Configure nexus token to allow connectivity to repository (called a realm) -- the token will be stored on local machine where docker image is being pushed from in a config.json file (this file gets created when connecting to any Docker repository such as Docker Hub, AWS, Docker Repository or Nexus) and contains authentication tokens
+- Configure & activate Docker Bearer Token Realm
+- Configure the docker-hosted repository as an insecure HTTP registry - on Linux, you edit a file called daemon.json & adding an insecure registry list to the file. On Windows using Docker Desktop (virtual machine with it's own virtual file system) -- easy way to configure id going to Docker Desktop UI -> Settings -> Docker Engine menu, append an insecure registry config to the JSON Docker daemon configuration file : "insecure-registries": ["165.22.86.16:8083"] followed by apply/restart
+- docker login 165.22.86.16:8083 with username/pass (uses the token)
+- docker pull 165.22.86.16:8083/my-app:1.0 (this is how it works to pull from Nexus)
+- to push to Nexus, you first need to tag your image, like so: docker tag my-app:1.0 165.22.86.16:8083/my-app:1.0 
+- now to push: docker push 165.22.86.16:8083/my-app:1.0
+- Different layers of images in Nexus get treated separately, as blobs
+- Fetch images from Nexus repository using API - curl -u user:password -X GET '165.22.86.16:8083/service/rest/v1/components?repository=docker-hosted'
 
