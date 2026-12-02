@@ -108,5 +108,12 @@ I built my-app:1.0 and ran the app as below:
 
 <img width="1039" height="496" alt="image" src="https://github.com/user-attachments/assets/f9b4eb73-1e68-4461-9353-cda54992a72f" />
 
+Used the following command to get to the container terminal and explore local files:
 
-### Demo 7
+docker exec -it 2fd4b65998ef /bin/sh 
+
+### Demo 7 -- Private Docker Repository - Push/Pull to Nexus Repository
+
+
+
+
