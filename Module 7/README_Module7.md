@@ -5,6 +5,8 @@ Module 7 is about Docker and containerization.
 #### Summary
 Docker is an open source containerization platform that allows developers to package applications with all their dependencies & configurations into containers, avoiding manual installs and making development and deployment more efficient. Container artifacts are stored in container repos, e.g. dockerhub. Allows devs & ops to work together to package the application in a container with no environment config needed except container runtime. Only one command to install apps, and possible to run multiple versions of apps with no conflicts. Both VMs and Containers are virtualization technologies but containers are more efficient than VMs - faster, smaller. Important to use lean base Linux images to support this. Docker Compose is a tool for defining and running multiple docker containers, using yaml. There are a number of docker best practices to follow to allow for better security and performance.
 
+#### Technologies used: Docker for Windows, Docker Compose, JavaScript, Node.js, MongoDB, Dockerfile, Nexus
+
 ### Demo 1 - Container vs Image
 
 I have installed Docker on my Windows machine, v. 4.95.0 and downloaded two versions of Postgres Docker images to my machine and run them side by side
@@ -92,5 +94,19 @@ Learned that data is not persisted when containers are recreated which is inconv
 
   docker-compose -f mongo.yaml down (shuts down all containers specified in .yaml file)
 
+### Demo 6 - Building your own Docker Image - a blueprint for building docker images
 
-### Demo 6: Building your own docker image
+Dockerfile is a blueprint for building docker images. The file must always be called Dockerfile with a capital "D".
+
+<img width="638" height="461" alt="image" src="https://github.com/user-attachments/assets/9cad86be-98b3-40ef-b2c1-0fc9785555ad" />
+
+These are the image layers for our image:
+
+<img width="1278" height="839" alt="image" src="https://github.com/user-attachments/assets/db0e5f41-828e-43c9-8dec-f22e9d1bef8f" />
+
+I built my-app:1.0 and ran the app as below:
+
+<img width="1039" height="496" alt="image" src="https://github.com/user-attachments/assets/f9b4eb73-1e68-4461-9353-cda54992a72f" />
+
+
+### Demo 7
