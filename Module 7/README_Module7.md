@@ -131,3 +131,37 @@ As I have deleted by Droplet hosting Nexus, I was unable to copy Nana during the
 - Different layers of images in Nexus get treated separately, as blobs
 - Fetch images from Nexus repository using API - curl -u user:password -X GET '165.22.86.16:8083/service/rest/v1/components?repository=docker-hosted'
 
+### Demo 8 -- Docker Volumes
+
+- Data not persisted in containers
+- Folder in physical host file system is mounted into the virtual file system of Docker
+- Data gets replicated from host to container file system on start up
+- 3 volume types:
+- Host volume - you decide where on the host file system the reference is made / which folder you mount into the container
+- Anonymous volumes - no reference to automatically generated folder, you just have to know the path. For each container a folder gets created that is mounted
+- Named volumes - like anonymous, but you can reference the volume by name, don't need to know path - preferred method
+- With named volumes, you can reference the same host path and share data between containers
+
+ ### Demo 9 - Docker Volumes in action
+
+ - Add the following to docker-compose.yaml:
+   volumes:
+     mongo-date:
+       driver: local
+   Local refers to local directory on host. You can then refer to the mongo-data volume in your mongo-db code in the yaml file by adding:
+   volumes:
+     - mongo-date:/data/db
+   The data above in data/db will be replicated the host and then copied to container on start up
+- Tested behavior by downing the container and starting it again and the data is persisted
+- Docker volume location on host: C:\ProgramData\docker\volumes
+
+### Demo - Docker Best Practices
+
+- Use official docker images as base image
+- Latest tag is unpredictable which can break things so FIXATE the version number - the more specific the better
+- Don't use full blown OS version unless required. Use leaner images - less storage space, transfer images faster when pulling/pushing   repository and less attack surface area (you can use alpine distribution for example)
+- Optimize caching image layers. Can see image layers by using: docker history my-app:1.0. If nothing has changed since last image build, Docker will use the cached version. New changes will create new cached version because once a layer changes, all downstream layers need to be re-created. To get around this, order your dockerfile commands to least likely to most likely to change to make use of cached layers.
+- Exclude unwanted files from project in order to reduce image size or prevent secrets from being expose. Use a .dockerignore file
+- Exclude build dependencies from final image while still having them available to build the image - use multi stage build
+- By default, containers run as root user - security issue, container could potentially have root access on Docker host. create a least privileged user/group and permissions. Some base images have a generic low-priv user
+- Scan your images for vulnerabilities using docker scout image - must log into docker hub, e.g. docker scout cves myapp:1.0 
