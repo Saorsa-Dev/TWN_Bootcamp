@@ -92,3 +92,9 @@ control structures (try/catch/finally)
 - Use Automatic Versioning
 - Store common code in shared library so others can use it
 
+### Demo 1 - Install Jenkins
+
+- I have setup a new DigitalOcean 2 GB droplet and renamed it jenkins-server & mapped to my ssh key
+- 
+
+
