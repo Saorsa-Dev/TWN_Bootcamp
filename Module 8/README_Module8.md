@@ -92,9 +92,35 @@ control structures (try/catch/finally)
 - Use Automatic Versioning
 - Store common code in shared library so others can use it
 
-### Demo 1 - Install Jenkins
+## Demo 1 - Install Jenkins
 
 - I have setup a new DigitalOcean 2 GB droplet and renamed it jenkins-server & mapped to my ssh key
-- 
+- I configured the server to use a firewall and added a rule for port 22 and 8080 (Jenkins port)
+- From VSCode bash terminal, I connected to ubuntu droplet server via: ssh root@46.101.86.72
+- I installed Docker on the new server and started a Jenkins container with a named volume
+- I initialized Jenkins and connected to it remotely from my local laptop
+
+## Demo 2 - Install Build Tools
+
+- I have logged into Jenkins, navigated to Tools and set Maven v3.9 to install automatically
+- Installed npm and node directly on the Jenkins container
+    1. Connect to ubuntu droplet server: ssh root@46.101.86.72
+    2. Ran docker ps to list docker containers
+    3. docker exec -u 0 -it 2f2f0d0755c1 bash (enter container with root user)
+    4. Checking what Linux distribution running: cat /etc/issue
+    5. Ran: apt update followed by apt install curl (curl will allow us to download a script which contains all commands to install node.js and npm
+    6. Ran: curl -fsSL https://deb.nodesource.com/setup_24.x -o nodesource_setup.sh
+    7. Ran: bash nodesource_setup.sh
+    8. Ran: apt install nodejs (which also installs npm)
+  - Installed Stage View Plugin (to break up pipleines into stages for easier troubleshooting) via Jenkins site / Settings / Plugins (with restart)
+
+## Jenkins Basic Demo / Freestyle job
+
+- Setup Freestyle project in Jenkins UI called my-job
+- Add build step: Execute shell / npm --version
+- Add build step: Invoke top-level Maven targets / Maven Version: maven-3.9 / Goals: --version
+- Jenkins / click on my-job / Build Now
+  - 
+
 
 
