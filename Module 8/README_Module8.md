@@ -119,7 +119,7 @@ control structures (try/catch/finally)
 - Setup Freestyle project in Jenkins UI called my-job
 - Add build step: Execute shell / npm --version
 - Add build step: Invoke top-level Maven targets / Maven Version: maven-3.9 / Goals: --version
-- Jenkins / click on my-job / Build Now
+- Jenkins / click on my-job / Build Now (failed because no npm installed!)
   - 
 
 
